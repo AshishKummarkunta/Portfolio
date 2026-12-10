@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashish Kummarkunta — Designer, Motion Artist & Systems Builder</title>
+<meta name="description" content="Portfolio of Ashish Kummarkunta: graphic design, motion graphics, UI/UX and offline AI, based in Pune.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============ 1. THEME: change colours and fonts here ============ */
+:root{
+  --bg:#060606;                         /* page background */
+  --surface:rgba(16,16,19,.72);         /* glass fill */
+  --red:#e11d2e;  --red-hi:#ff2438;     /* accent colours */
+  --red-border:rgba(225,29,46,.45);
+  --line:rgba(255,255,255,.08);         /* glass border */
+  --text:#f5f5f7; --text2:#a1a1aa; --muted:#6b6b76;
+  --serif:'Cormorant Garamond',Georgia,serif;   /* headings */
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif; /* body */
+}
+
+/* ============ 2. BASE ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--text);font-family:var(--sans)}
+body{overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none; /* soft red glows */
+  background:radial-gradient(640px 640px at 100% 0,rgba(225,29,46,.16),transparent 70%),
+             radial-gradient(560px 560px at 0 100%,rgba(225,29,46,.10),transparent 70%)}
+.wrap{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 28px}
+section{padding:90px 0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+
+/* reusable glass: add class="glass" to anything */
+.glass{background:var(--surface);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--line);border-radius:18px;transition:.35s}
+.glass:hover{border-color:var(--red-border);box-shadow:0 18px 45px -15px rgba(225,29,46,.18)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 26px;border-radius:999px;font-size:.72rem;
+  font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);
+  color:var(--text);background:rgba(225,29,46,.08);border:1px solid var(--red-border);transition:.3s}
+.btn:hover{background:var(--red);box-shadow:0 0 28px rgba(225,29,46,.45)}
+.btn.solid{background:var(--red);border-color:var(--red);box-shadow:0 0 26px rgba(225,29,46,.38)}
+.btn.solid:hover{background:var(--red-hi);box-shadow:0 0 34px rgba(255,36,56,.55)}
+.btn.ghost{background:rgba(255,255,255,.03);border-color:var(--line);color:var(--text2);font-weight:500}
+.btn.ghost:hover{color:var(--text);border-color:rgba(255,255,255,.25);box-shadow:none}
+
+/* section headings */
+.kicker{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--red-hi)}
+h2{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:600;line-height:1.05;margin:8px 0 36px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
+
+/* ============ 3. NAV ============ */
+header{position:sticky;top:0;z-index:50;background:rgba(6,6,6,.78);backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.45rem;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+.links{display:flex;gap:30px;list-style:none}
+.links a{color:var(--text2);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;transition:.25s}
+.links a:hover{color:var(--text)}
+
+/* ============ 4. HERO ============ */
+.hero{min-height:calc(100vh - 76px);display:flex;align-items:center;padding:70px 0}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center}
+.micro{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:26px;padding-left:12px;border-left:1px solid var(--red)}
+.micro span{font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:var(--text2)}
+h1{font-family:var(--serif);font-size:clamp(3.3rem,6.6vw,5.8rem);font-weight:600;line-height:.94;margin-bottom:24px}
+h1 .accent{display:block;color:var(--red-hi);font-style:italic;text-shadow:0 0 38px rgba(225,29,46,.35)}
+.hero p.sub{max-width:520px;color:var(--text2);font-weight:300;margin-bottom:34px;font-size:1.02rem}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px}
+.pillars{display:flex;align-items:center;gap:18px;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.pillars i{width:1px;height:12px;background:rgba(255,255,255,.16)}
+
+/* F.R.I.D.A.Y. console */
+.hud{padding:22px}
+.hud-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.hud-top b{display:flex;align-items:center;gap:10px;font-weight:600}
+.hud-top .live{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.hud-top em{font-style:normal;color:var(--red-hi);border:1px solid var(--red-border);padding:3px 10px;border-radius:99px;font-size:.6rem}
+#hudOut{min-height:130px;color:var(--text2);font-size:.92rem;transition:opacity .2s}
+#hudOut strong{color:var(--red-hi)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:none;border:1px solid var(--line);color:var(--text2);padding:6px 14px;border-radius:99px;
+  font-family:var(--sans);font-size:.72rem;cursor:pointer;transition:.25s}
+.chip:hover,.chip.on{border-color:var(--red);color:var(--text);background:rgba(225,29,46,.12)}
+
+/* ============ 5. WORK ============ */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{padding:28px;cursor:pointer}
+.card.big{grid-column:1/-1}
+.badge{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red-hi)}
+.card h3{font-family:var(--serif);font-size:1.7rem;line-height:1.1;margin:10px 0}
+.card.big h3{font-size:2.3rem}
+.card p{color:var(--text2);font-size:.9rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{font-size:.65rem;letter-spacing:.08em;color:var(--text2);border:1px solid var(--line);padding:4px 12px;border-radius:99px}
+
+/* ============ 6. GALLERY (balanced bento grid + supports images & videos without cropping distortion) ============ */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-flow:dense;gap:18px}
+.tile{position:relative;overflow:hidden;cursor:pointer;padding:0;border-radius:18px;background:#0b0b0e;display:flex;flex-direction:column}
+/* Tile spans & natural aspect ratios so none of your posters, UI screens, or videos get awkwardly cropped */
+.tile.span-4{grid-column:span 4;aspect-ratio:4/5}
+.tile.span-6{grid-column:span 6;aspect-ratio:16/10}
+.tile.span-8{grid-column:span 8;aspect-ratio:16/9}
+.tile.tall{grid-column:span 4;grid-row:span 2;aspect-ratio:auto;min-height:420px}
+
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.tile.contain img,.tile.contain video{object-fit:contain;background:#0a0a0d}
+.tile:hover img,.tile:hover video{transform:scale(1.04)}
+
+/* Video play badge */
+.vbadge{position:absolute;top:14px;right:14px;z-index:2;background:rgba(6,6,6,.78);border:1px solid var(--red-border);
+  color:var(--text);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;padding:5px 11px;border-radius:99px;
+  backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:6px}
+.vbadge::before{content:"▶";color:var(--red-hi);font-size:.6rem}
+
+/* Fallback if a file path is not found yet */
+.tile .ph{width:100%;height:100%;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;padding:16px;text-align:center;color:var(--muted);font-size:.68rem;letter-spacing:.18em;
+  text-transform:uppercase;background:linear-gradient(135deg,rgba(225,29,46,.14),rgba(255,255,255,.02))}
+.tile .ph code{font-size:.65rem;color:var(--text2);text-transform:none;letter-spacing:0}
+
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:42px 18px 14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;
+  background:linear-gradient(transparent,rgba(0,0,0,.9));opacity:0;transition:.3s}
+.tile .cap span{font-family:var(--serif);font-size:1.2rem;line-height:1.1}
+.tile .cap small{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--red-hi);white-space:nowrap}
+.tile:hover .cap,.tile:focus-visible .cap{opacity:1}
+
+/* ============ 7. SKILLS + ABOUT ============ */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.box{padding:30px}
+.box small{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red-hi)}
+.box h3{font-family:var(--serif);font-size:1.7rem;margin:6px 0 14px}
+.box ul{list-style:none}
+.box li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem;color:var(--text2)}
+.box li:last-child{border:0}
+.box li span{font-size:.68rem;color:var(--text);background:rgba(225,29,46,.1);border-radius:99px;padding:2px 12px;white-space:nowrap;align-self:center}
+.box p{color:var(--text2);font-size:.92rem;margin-bottom:12px}
+.step{border-left:1px solid var(--red);padding:0 0 16px 16px}
+.step b{display:block;font-weight:500}
+.step span{font-size:.8rem;color:var(--muted)}
+
+/* ============ 8. CONTACT + FOOTER ============ */
+.contact{text-align:center;padding:64px 28px}
+.contact h2{margin-bottom:14px}
+.contact p{color:var(--text2);max-width:520px;margin:0 auto 28px}
+.contact-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:860px;margin:0 auto}
+.contact-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:999px;font-size:.76rem;
+  letter-spacing:.08em;color:var(--text);background:rgba(255,255,255,.03);border:1px solid var(--line);transition:.3s}
+.contact-pill:hover{border-color:var(--red-border);background:rgba(225,29,46,.12);transform:translateY(-2px)}
+.contact-pill b{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red-hi);font-weight:600}
+footer{text-align:center;padding:36px 20px;color:var(--muted);font-size:.68rem;letter-spacing:.22em;position:relative;z-index:2}
+
+/* ============ 9. POPUP (case study + gallery lightbox for images & videos) ============ */
+#modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(0,0,0,.86);backdrop-filter:blur(10px);padding:20px}
+#modal.open{display:grid}
+.mbox{position:relative;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:34px;background:#0e0e11}
+.mbox img,.mbox video{width:100%;max-height:70vh;object-fit:contain;border-radius:12px;margin-bottom:16px;background:#050507;display:block}
+.x{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:50%;
+  width:34px;height:34px;color:var(--text2);font-size:1rem;cursor:pointer;display:grid;place-items:center}
+.x:hover{color:var(--text);border-color:var(--red-border)}
+
+/* gentle scroll reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* ============ 10. RESPONSIVE (Tablet & Mobile) ============ */
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .links{display:none}
+  .gallery{grid-template-columns:repeat(6,1fr)}
+  .tile.span-4,.tile.tall{grid-column:span 3;grid-row:span 1;aspect-ratio:4/5;min-height:unset}
+  .tile.span-6,.tile.span-8{grid-column:span 6;aspect-ratio:16/10}
+  section{padding:68px 0}
+}
+@media(max-width:600px){
+  .wrap{padding:0 18px}
+  .nav{height:68px}
+  .brand{font-size:1.25rem}
+  .nav .btn{padding:9px 16px;font-size:.64rem;letter-spacing:.16em}
+  .hero{padding:44px 0;min-height:auto}
+  h1{font-size:clamp(2.8rem,13vw,4.1rem)}
+  .gallery{grid-template-columns:1fr;gap:14px}
+  .tile.span-4,.tile.span-6,.tile.span-8,.tile.tall{grid-column:span 1;aspect-ratio:auto}
+  .tile img,.tile video{height:auto;max-height:520px}
+  .tile .cap{opacity:1;padding:28px 16px 12px} /* always visible on touch screens */
+  .contact{padding:44px 18px}
+  .contact-pill{width:100%;justify-content:center}
+  .mbox{padding:22px}
+}
+</style>
+</head>
+
+<body>
+<!-- ================= NAV ================= -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><span class="dot"></span>Ashish Kummarkunta</a>
+    <ul class="links">
+      <li><a href="#work">Work</a></li><li><a href="#gallery">Gallery</a></li>
+      <li><a href="#arsenal">Arsenal</a></li><li><a href="#about">Profile</a></li>
+    </ul>
+    <a href="#contact" class="btn">Get in touch →</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="micro"><span>Design</span><span>·</span><span>Motion</span><span>·</span><span>Machine Intelligence</span></div>
+      <!-- Your stacked name display -->
+      <h1>Ashish<span class="accent">Kummarkunta</span></h1>
+      <p class="sub">Designer, motion artist and builder of <strong>F.R.I.D.A.Y.</strong>, an offline AI assistant for Windows. Crafting the next human interface.</p>
+      <div class="actions">
+        <a href="#work" class="btn solid">See F.R.I.D.A.Y.</a>
+        <a href="#contact" class="btn">Get in touch</a>
+      </div>
+      <div class="pillars"><span>Design</span><i></i><span>Animate</span><i></i><span>Automate</span></div>
+    </div>
+
+    <!-- F.R.I.D.A.Y. web demo: edit answers in Section E of the <script> below -->
+    <div class="hud glass">
+      <div class="hud-top"><b><span class="live"></span>F.R.I.D.A.Y. // HUD</b><em>Offline-first</em></div>
+      <div id="hudOut"></div>
+      <div class="chips" id="hudChips"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK (cards come from Section B in the <script>) ================= -->
+<section id="work">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="kicker">Selected work</span><h2>Projects &amp; Systems</h2></div>
+      <div class="filters">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="creative">Creative</button>
+        <button class="chip" data-f="tech">AI &amp; Web</button>
+      </div>
+    </div>
+    <div class="projects" id="projects"></div>
+  </div>
+</section>
+
+<!-- ================= GALLERY / VISUAL ARCHIVE (items come from Section C in the <script>) ================= -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="head reveal">
+      <div><span class="kicker">Gallery</span><h2>Visual Archive</h2></div>
+      <div class="filters">
+        <button class="chip on" data-gf="all">All</button>
+        <button class="chip" data-gf="brand">Branding</button>
+        <button class="chip" data-gf="poster">Posters</button>
+        <button class="chip" data-gf="ui">UI &amp; HUD</button>
+        <button class="chip" data-gf="motion">Motion</button>
+      </div>
+    </div>
+    <div class="gallery" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- ================= ARSENAL ================= -->
+<section id="arsenal">
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">Capabilities</span><h2>Creative &amp; Technical Arsenal</h2></div>
+    <div class="cols">
+      <div class="box glass reveal"><small>Visual &amp; motion</small><h3>Design &amp; Post-production</h3><ul>
+        <li>Graphic design <span>Photoshop · Illustrator</span></li>
+        <li>Motion graphics <span>After Effects</span></li>
+        <li>Video editing <span>Premiere Pro</span></li>
+        <li>UI/UX <span>Figma · Adobe XD</span></li></ul></div>
+      <div class="box glass reveal"><small>Code &amp; intelligence</small><h3>Systems &amp; AI</h3><ul>
+        <li>Frontend <span>HTML · CSS · JS</span></li>
+        <li>AI agents <span>Python · Ollama</span></li>
+        <li>Desktop HUDs <span>System design</span></li>
+        <li>Fundamentals <span>MS-CIT</span></li></ul></div>
+      <div class="box glass reveal"><small>Execution</small><h3>Strengths &amp; Languages</h3><ul>
+        <li>Soft skills <span>Creative · Leadership</span></li>
+        <li>Working style <span>Problem solving</span></li>
+        <li>Languages <span>EN · TE · HI · MR</span></li>
+        <li>Based in <span>Pune, India</span></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <div class="reveal"><span class="kicker">Background</span><h2>Profile &amp; Education</h2></div>
+    <div class="cols">
+      <div class="box glass reveal"><h3>How I work</h3>
+        <p>Strong typography, tactile motion and clean UI, backed by a Computer Science foundation that lets me turn ideas into working builds.</p>
+        <p>Whether it's a brand in Illustrator, a sequence in After Effects or an offline assistant like F.R.I.D.A.Y., I aim for clarity, speed and craft.</p></div>
+      <div class="box glass reveal"><h3>Education</h3>
+        <div class="step"><b>B.Sc Computer Science (T.Y.)</b><span>Savitribai Phule Pune University · Present</span></div>
+        <div class="step"><b>HSC</b><span>2024</span></div>
+        <div class="step"><b>SSC</b><span>2022</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT (links automatically come from Section A in the <script>) ================= -->
+<section id="contact">
+  <div class="wrap"><div class="contact glass reveal">
+    <span class="kicker">Collaborate</span>
+    <h2>Let's build something unmistakable.</h2>
+    <p>Open to design, motion and UI/UX internships, creative roles and select freelance projects.</p>
+    <div class="contact-grid" id="contactLinks"></div>
+  </div></div>
+</section>
+</main>
+
+<footer>© 2026 ASHISH KUMMARKUNTA · PUNE, INDIA</footer>
+
+<!-- popup used by project cards and gallery tiles -->
+<div id="modal"><div class="mbox glass"><button class="x" id="mx" aria-label="Close">✕</button><div id="mbody"></div></div></div>
+
+<script>
+/* ============================================================================
+   A. YOUR CONTACT DETAILS & SOCIAL LINKS
+   - Edit any value inside the quotes below.
+   - Leave any field as "" (empty) if you ever want to hide that button.
+   ============================================================================ */
+const ME = {
+  phone:     "+91 7385201832",
+  email:     "ashish.kummarkunta.10@gmail.com",
+  instagram: "ashish_122006",                                         // your @handle (without @)
+  linkedin:  "https://www.linkedin.com/in/ashish-kummarkunta-097b82318",
+  github:    "https://github.com/AshishKummarkunta",
+  Resume: <a href="C:\Users\Ashish\Desktop\CGPI\Portfolio\ Ashish kummarkunta CV" class="resume-btn">
+  Download Resume
+</a>
+};
+
+/* Builds the contact buttons automatically from ME above */
+const CONTACT_ITEMS = [
+  { label: "Call",      text: ME.phone,                  href: ME.phone ? "tel:" + ME.phone.replace(/\s/g, "") : "" },
+  { label: "Email",     text: ME.email,                  href: ME.email ? "mailto:" + ME.email : "" },
+  { label: "Instagram", text: "@" + ME.instagram,        href: ME.instagram ? "https://instagram.com/" + ME.instagram.replace(/^@/, "") : "" },
+  { label: "LinkedIn",  text: "Ashish Kummarkunta ↗",    href: ME.linkedin },
+  { label: "GitHub",    text: "AshishKummarkunta ↗",     href: ME.github },
+  { label: "CV",    text: "AshishKummarkunta CV",     href: ME.Portfolio/AshishKummarkuntaCV.pdf}
+];
+const contactBox = document.getElementById("contactLinks");
+CONTACT_ITEMS.forEach(item => {
+  if (!item.href) return;
+  const a = document.createElement("a");
+  a.className = "contact-pill";
+  a.href = item.href;
+  if (item.href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+  a.innerHTML = `<b>${item.label}</b><span>${item.text}</span>`;
+  contactBox.appendChild(a);
+});
+
+
+/* ============================================================================
+   B. PROJECTS LIST
+   - Copy any { ... } block and paste it to add a new project card.
+   - cat:  "creative" or "tech" (used by the filter buttons)
+   - big:  true makes the card span full width; omit it for normal cards
+   ============================================================================ */
+const PROJECTS = [
+  {
+    big: true,
+    cat: "tech creative",
+    badge: "Flagship · AI & HUD",
+    title: "F.R.I.D.A.Y. — Offline Desktop Assistant",
+    short: "Offline-first Windows voice assistant with a glass HUD, local LLM, 64 feature groups and spoken confirmation for every write action.",
+    body: "Built in Python 3.12 with Ollama (qwen3), faster-whisper and Piper TTS. It controls apps and files, answers from my own notes, renders After Effects projects in the background and asks for a spoken yes before changing anything. 23 patch batches, 32 of 32 test suites passing.",
+    tags: ["Python", "Ollama", "Voice", "HUD"]
+  },
+  {
+    cat: "creative",
+    badge: "Motion",
+    title: "Showreel & Character Motion",
+    short: "Kinetic typography and 2D character animation in an obsidian-and-crimson language.",
+    body: "A showreel with custom 2D animation, kinetic type, smooth easing and beat-matched sound.",
+    tags: ["After Effects", "Animate", "Premiere Pro"]
+  },
+  {
+    cat: "creative",
+    badge: "Graphic design",
+    title: "Packaging & Brand Identity",
+    short: "Print-ready packaging graphics and business identity systems.",
+    body: "Packaging and collateral balancing shelf visibility with clean typographic hierarchy.",
+    tags: ["Illustrator", "Photoshop", "Print"]
+  },
+  {
+    cat: "tech",
+    badge: "UI/UX & Web",
+    title: "Style Flow — Salon Platform",
+    short: "Booking flow, stylist scheduling, client CRM and GST billing.",
+    body: "A salon web platform with a 6-step appointment flow, station scheduling, client formula records, inventory and billing.",
+    tags: ["Figma", "Frontend", "CRM"]
+  }
+];
+
+const grid = document.getElementById("projects"), modal = document.getElementById("modal"), mbody = document.getElementById("mbody");
+PROJECTS.forEach(p => {
+  const c = document.createElement("article");
+  c.className = "card glass reveal" + (p.big ? " big" : ""); c.dataset.cat = p.cat; c.tabIndex = 0;
+  c.innerHTML = `<span class="badge">${p.badge}</span><h3>${p.title}</h3><p>${p.short}</p>
+                 <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>`;
+  c.onclick = () => openModal(`<span class="badge">${p.badge}</span><h3 style="font-family:var(--serif);font-size:2rem;margin:8px 0 12px">${p.title}</h3>
+                 <p style="color:var(--text2)">${p.body}</p><div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>`);
+  c.onkeydown = e => { if (e.key === "Enter") c.click(); };
+  grid.appendChild(c);
+});
+document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-f]").forEach(x => x.classList.toggle("on", x === b));
+  grid.querySelectorAll(".card").forEach(c => c.style.display = (b.dataset.f === "all" || c.dataset.cat.includes(b.dataset.f)) ? "" : "none");
+});
+
+
+/* ============================================================================
+   C. GALLERY / VISUAL ARCHIVE (IMAGES & VIDEOS)
+   - Put all these image/video files in the SAME folder as portfolio.html
+     (or change src to "assets/filename.jpg" if you put them in a subfolder).
+   - type:  "image" or "video"
+   - cat:   "brand" | "poster" | "ui" | "motion" (used by the gallery filter tabs)
+   - span:  "span-4" (portrait/square) | "span-6" (wide) | "span-8" (cinematic wide)
+   - fit:   "cover" (fills card cleanly) or "contain" (shows 100% of artwork uncropped)
+   ============================================================================ */
+const GALLERY = [
+  {
+    title: "F.R.I.D.A.Y. Tactical HUD",
+    tag: "UI & System",
+    cat: "ui",
+    type: "image",
+    src: "Visual Archive/FRIDAY HUD.png",
+    span: "span-8",
+    fit: "cover"
+  },
+  {
+    title: "SN Monographic Logo",
+    tag: "Identity",
+    cat: "brand",
+    type: "image",
+    src: "Visual Archive/SN-Monograhpic-Logo.png",
+    span: "span-4",
+    fit: "cover"
+  },
+  {
+    title: "Jacob & Co — Casino Edition",
+    tag: "Poster Design",
+    cat: "poster",
+    type: "image",
+    src: "Visual Archive/Jacob-&-co-Casino-ai-&-psd.jpg",
+    span: "span-4",
+    fit: "contain"
+  },
+  {
+    title: "Lamborghini Huracán V10",
+    tag: "Poster Design",
+    cat: "poster",
+    type: "image",
+    src: "Visual Archive/Lamborghini-Huracan-Re-Design.png",
+    span: "span-4",
+    fit: "contain"
+  },
+  {
+    title: "Bugatti Veyron W16",
+    tag: "Poster Design",
+    cat: "poster",
+    type: "image",
+    src: "Visual Archive/Bugatti-Veryron.jpg",
+    span: "span-4",
+    fit: "contain"
+  },
+  {
+    title: "NeuroDev — Brand Card Mockup",
+    tag: "Branding",
+    cat: "brand",
+    type: "image",
+    src: "Visual Archive/Mock-up-black-Business-card.jpg",
+    span: "span-6",
+    fit: "cover"
+  },
+  {
+    title: "NeuroDev — Agency Landing UI",
+    tag: "UI / Web",
+    cat: "ui",
+    type: "image",
+    src: "Visual Archive/NeuroDev-UI.png",
+    span: "span-6",
+    fit: "cover"
+  },
+  {
+    title: "Converse All Star — Campaign Poster",
+    tag: "Poster Design",
+    cat: "poster",
+    type: "image",
+    src: "Visual Archive/Converse-Poster.jpg",
+    span: "span-4",
+    fit: "contain"
+  },
+  {
+    title: "Zappora — Brand Intro Motion",
+    tag: "Motion Graphics",
+    cat: "motion",
+    type: "video",
+    src: "Visual Archive/Zappora Intro.mp4",
+    span: "span-8",
+    fit: "cover"
+  },
+  {
+    title: "Uni Edu — Logo Reveal Animation",
+    tag: "Logo Motion",
+    cat: "motion",
+    type: "video",
+    src: "Visual Archive/Uni Edu logo Animation.mp4",
+    span: "span-6",
+    fit: "cover"
+  },
+  
+];
+
+const gg = document.getElementById("gallery-grid");
+GALLERY.forEach(g => {
+  const t = document.createElement("div");
+  t.className = `tile glass reveal ${g.span || "span-4"} ${g.fit === "contain" ? "contain" : ""}`;
+  t.dataset.gcat = g.cat;
+  t.tabIndex = 0;
+
+  if (g.type === "video") {
+    t.innerHTML = `
+      <span class="vbadge">Motion</span>
+      <video src="${g.src}" muted loop playsinline preload="metadata"></video>
+      <div class="cap"><span>${g.title}</span><small>${g.tag}</small></div>`;
+    const vid = t.querySelector("video");
+    t.addEventListener("mouseenter", () => vid.play().catch(() => {}));
+    t.addEventListener("mouseleave", () => { vid.pause(); vid.currentTime = 0; });
+    vid.onerror = () => { t.innerHTML = `<div class="ph">Video missing<code>${g.src}</code></div>`; };
+    t.onclick = () => openModal(`
+      <video src="${g.src}" controls autoplay playsinline></video>
+      <span class="badge">${g.tag}</span>
+      <h3 style="font-family:var(--serif);font-size:1.7rem;margin-top:6px">${g.title}</h3>`);
+  } else {
+    t.innerHTML = `
+      <img src="${g.src}" alt="${g.title}" loading="lazy">
+      <div class="cap"><span>${g.title}</span><small>${g.tag}</small></div>`;
+    const img = t.querySelector("img");
+    img.onerror = () => { t.innerHTML = `<div class="ph">Place file in folder<code>${g.src}</code></div>`; };
+    t.onclick = () => openModal(`
+      <img src="${g.src}" alt="${g.title}">
+      <span class="badge">${g.tag}</span>
+      <h3 style="font-family:var(--serif);font-size:1.7rem;margin-top:6px">${g.title}</h3>`);
+  }
+
+  t.onkeydown = e => { if (e.key === "Enter") t.click(); };
+  gg.appendChild(t);
+});
+
+/* Gallery category filter tabs */
+document.querySelectorAll("[data-gf]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-gf]").forEach(x => x.classList.toggle("on", x === b));
+  gg.querySelectorAll(".tile").forEach(tile => {
+    tile.style.display = (b.dataset.gf === "all" || tile.dataset.gcat === b.dataset.gf) ? "" : "none";
+  });
+});
+
+
+/* ============================================================================
+   D. LIGHTBOX POPUP CONTROLS
+   ============================================================================ */
+function openModal(html){ mbody.innerHTML = html; modal.classList.add("open"); }
+function closeModal(){ modal.classList.remove("open"); mbody.innerHTML = ""; } // stops video playback on close
+mx.onclick = closeModal;
+modal.onclick = e => { if (e.target === modal) closeModal(); };
+addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+
+/* ============================================================================
+   E. F.R.I.D.A.Y. HUD CONSOLE RESPONSES
+   - Edit the prompt labels on the left or the answers on the right.
+   ============================================================================ */
+const FRIDAY = {
+  "Who is Ashish?": "Ashish is a designer, motion artist and Computer Science student in Pune who builds local AI tools.",
+  "About me":       "I'm the web demo of Ashish's real F.R.I.D.A.Y.: an offline Windows assistant with voice, a HUD and 64 feature groups.",
+  "Tools":          "Photoshop, Illustrator, After Effects, Premiere Pro, Figma and Adobe XD, plus Python, HTML, CSS and JS.",
+  "Availability":   "Status green. Open to design, motion and UI/UX roles. Use the contact links below."
+};
+const out = document.getElementById("hudOut"), chips = document.getElementById("hudChips");
+function say(k){
+  chips.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.textContent === k));
+  out.style.opacity = .2;
+  setTimeout(() => { out.innerHTML = "<strong>F.R.I.D.A.Y.:</strong> " + FRIDAY[k]; out.style.opacity = 1; }, 140);
+}
+Object.keys(FRIDAY).forEach(k => { const b = document.createElement("button"); b.className = "chip"; b.textContent = k; b.onclick = () => say(k); chips.appendChild(b); });
+out.innerHTML = "<strong>F.R.I.D.A.Y.:</strong> Systems online. Pick a query below.";
+
+
+/* ============================================================================
+   F. SCROLL REVEAL ANIMATION
+   ============================================================================ */
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:.1});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
