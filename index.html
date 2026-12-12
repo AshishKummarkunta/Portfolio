@@ -329,24 +329,21 @@ footer{text-align:center;padding:36px 20px;color:var(--muted);font-size:.68rem;l
    - Leave any field as "" (empty) if you ever want to hide that button.
    ============================================================================ */
 const ME = {
-  phone:     "+91 7385201832",
-  email:     "ashish.kummarkunta.10@gmail.com",
-  instagram: "ashish_122006",                                         // your @handle (without @)
-  linkedin:  "https://www.linkedin.com/in/ashish-kummarkunta-097b82318",
-  github:    "https://github.com/AshishKummarkunta",
-  Resume: <a href="C:\Users\Ashish\Desktop\CGPI\Portfolio\ Ashish kummarkunta CV" class="resume-btn">
-  Download Resume
-</a>
+phone:     "+91 7385201832",
+email:     "ashish.kummarkunta.10@gmail.com",
+instagram: "ashish_122006",
+linkedin:  "https://www.linkedin.com/in/ashish-kummarkunta-097b82318",
+github:    "https://github.com/AshishKummarkunta",
+resume:    "AshishKummarkuntaCV.pdf"
 };
 
-/* Builds the contact buttons automatically from ME above */
 const CONTACT_ITEMS = [
-  { label: "Call",      text: ME.phone,                  href: ME.phone ? "tel:" + ME.phone.replace(/\s/g, "") : "" },
-  { label: "Email",     text: ME.email,                  href: ME.email ? "mailto:" + ME.email : "" },
-  { label: "Instagram", text: "@" + ME.instagram,        href: ME.instagram ? "https://instagram.com/" + ME.instagram.replace(/^@/, "") : "" },
-  { label: "LinkedIn",  text: "Ashish Kummarkunta ↗",    href: ME.linkedin },
-  { label: "GitHub",    text: "AshishKummarkunta ↗",     href: ME.github },
-  { label: "CV",    text: "AshishKummarkunta CV",     href: ME.Portfolio/AshishKummarkuntaCV.pdf}
+{ label: "Call",      text: ME.phone,               href: ME.phone ? "tel:" + ME.phone.replace(/\s/g, "") : "" },
+{ label: "Email",     text: ME.email,               href: ME.email ? "mailto:" + ME.email : "" },
+{ label: "Instagram", text: "@" + ME.instagram,     href: ME.instagram ? "https://instagram.com/" + ME.instagram.replace(/^@/, "") : "" },
+{ label: "LinkedIn",  text: "Ashish Kummarkunta ?", href: ME.linkedin },
+{ label: "GitHub",    text: "AshishKummarkunta ?",  href: ME.github },
+{ label: "CV",        text: "Download PDF ?",       href: ME.resume, download: "AshishKummarkuntaCV.pdf" }
 ];
 const contactBox = document.getElementById("contactLinks");
 CONTACT_ITEMS.forEach(item => {
@@ -354,7 +351,7 @@ CONTACT_ITEMS.forEach(item => {
   const a = document.createElement("a");
   a.className = "contact-pill";
   a.href = item.href;
-  if (item.href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; }
+  if (item.href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; } if (item.download) { a.setAttribute("download", item.download); }
   a.innerHTML = `<b>${item.label}</b><span>${item.text}</span>`;
   contactBox.appendChild(a);
 });
