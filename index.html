@@ -193,6 +193,43 @@ footer{text-align:center;padding:36px 20px;color:var(--muted);font-size:.68rem;l
   .contact-pill{width:100%;justify-content:center}
   .mbox{padding:22px}
 }
+/* ============ FLUID RESPONSIVE OVERRIDES (ALL DEVICES) ============ */
+.wrap{width:min(100%,1240px);padding-inline:clamp(16px,4vw,36px)}
+section{padding-block:clamp(54px,8vw,96px)}
+h1{font-size:clamp(2.5rem,7.5vw,5.8rem)}
+h2{font-size:clamp(1.85rem,4.2vw,3.2rem);margin-bottom:clamp(22px,3.5vw,36px)}
+.hero{min-height:calc(100dvh - 76px);padding-block:clamp(36px,6vw,74px)}
+.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4.5vw,54px)}
+.hud{width:100%;min-width:0}
+.projects{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(14px,2.2vw,22px)}
+.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(14px,2.2vw,22px)}
+.card,.box{padding:clamp(20px,3vw,30px);min-width:0}
+.box li{flex-wrap:wrap;gap:6px 12px}
+.gallery{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,2vw,18px)}
+.tile{min-width:0}
+.contact{padding:clamp(34px,5vw,64px) clamp(16px,3.5vw,32px)}
+.contact-pill{max-width:100%;word-break:break-word}
+.mbox{width:min(100%,880px);padding:clamp(18px,3.5vw,34px)}
+
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:32px}
+  .links{display:none}
+  .gallery{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .tile.span-4,.tile.tall{grid-column:span 3;grid-row:span 1;aspect-ratio:4/5;min-height:unset}
+  .tile.span-6,.tile.span-8{grid-column:span 6;aspect-ratio:16/10}
+}
+@media(max-width:600px){
+  .nav{height:64px;gap:10px}
+  .brand{font-size:1.15rem;gap:8px}
+  .nav .btn{padding:8px 14px;font-size:.62rem;letter-spacing:.14em}
+  .actions .btn{flex:1 1 auto;justify-content:center}
+  .pillars{flex-wrap:wrap;gap:10px 14px}
+  .gallery{grid-template-columns:1fr}
+  .tile.span-4,.tile.span-6,.tile.span-8,.tile.tall{grid-column:span 1;aspect-ratio:auto}
+  .tile img,.tile video{height:auto;max-height:72vh}
+  .tile .cap{opacity:1;padding:28px 14px 12px}
+  .contact-pill{width:100%;justify-content:center}
+}
 </style>
 </head>
 
