@@ -198,7 +198,7 @@ footer{text-align:center;padding:36px 20px;color:var(--muted);font-size:.68rem;l
 section{padding-block:clamp(54px,8vw,96px)}
 h1{font-size:clamp(2.5rem,7.5vw,5.8rem)}
 h2{font-size:clamp(1.85rem,4.2vw,3.2rem);margin-bottom:clamp(22px,3.5vw,36px)}
-.hero{min-height:calc(100dvh - 76px);padding-block:clamp(36px,6vw,74px)}
+.hero{min-height:clamp(520px,78vh,860px);padding-block:clamp(36px,6vw,74px)}
 .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4.5vw,54px)}
 .hud{width:100%;min-width:0}
 .projects{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(14px,2.2vw,22px)}
@@ -229,6 +229,27 @@ h2{font-size:clamp(1.85rem,4.2vw,3.2rem);margin-bottom:clamp(22px,3.5vw,36px)}
   .tile img,.tile video{height:auto;max-height:72vh}
   .tile .cap{opacity:1;padding:28px 14px 12px}
   .contact-pill{width:100%;justify-content:center}
+}
+
+/* ============ LAYOUT FIXES + CONTACT FORM ============ */
+.hero{min-height:clamp(480px,calc(100vh - 76px),720px)}
+.head{margin-bottom:clamp(22px,3.5vw,36px)}
+.head h2{margin-bottom:0}
+.gallery .tile{align-self:stretch}
+.tile.span-12{grid-column:1/-1;aspect-ratio:21/9}
+.reveal.glass{transition:opacity .8s,transform .8s,border-color .35s,box-shadow .35s}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:0 auto 28px;text-align:left}
+.cform input,.cform select,.cform textarea{width:100%;min-width:0;padding:13px 16px;border-radius:12px;border:1px solid var(--line);
+  background:#0e0e11;color:var(--text);font:inherit;font-size:.9rem}
+.cform textarea{resize:vertical;min-height:130px}
+.cform .full{grid-column:1/-1}
+.cform .btn{justify-content:center}
+#formStatus{min-height:1.4em;text-align:center;font-size:.85rem}
+@media(max-width:960px){.tile.span-12{grid-column:span 6;aspect-ratio:16/10}}
+@media(max-width:600px){
+  .hero{min-height:auto}
+  .cform{grid-template-columns:1fr}
+  .tile.span-12{grid-column:span 1;aspect-ratio:auto}
 }
 </style>
 </head>
@@ -349,6 +370,21 @@ h2{font-size:clamp(1.85rem,4.2vw,3.2rem);margin-bottom:clamp(22px,3.5vw,36px)}
     <span class="kicker">Collaborate</span>
     <h2>Let's build something unmistakable.</h2>
     <p>Open to design, motion and UI/UX internships, creative roles and select freelance projects.</p>
+    <form class="cform" id="contactForm">
+      <input name="name" placeholder="Your name" aria-label="Your name" required>
+      <input name="email" type="email" placeholder="Your email" aria-label="Your email" required>
+      <select class="full" name="purpose" aria-label="Purpose" required>
+        <option value="">Purpose of contact</option>
+        <option>Internship or job</option>
+        <option>Freelance project</option>
+        <option>Collaboration</option>
+        <option>Other</option>
+      </select>
+      <textarea class="full" name="message" placeholder="Write your message" aria-label="Message" required></textarea>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+      <button class="btn solid full" type="submit">Send message</button>
+      <p class="full" id="formStatus" role="status"></p>
+    </form>
     <div class="contact-grid" id="contactLinks"></div>
   </div></div>
 </section>
@@ -378,9 +414,9 @@ const CONTACT_ITEMS = [
 { label: "Call",      text: ME.phone,               href: ME.phone ? "tel:" + ME.phone.replace(/\s/g, "") : "" },
 { label: "Email",     text: ME.email,               href: ME.email ? "mailto:" + ME.email : "" },
 { label: "Instagram", text: "@" + ME.instagram,     href: ME.instagram ? "https://instagram.com/" + ME.instagram.replace(/^@/, "") : "" },
-{ label: "LinkedIn",  text: "Ashish Kummarkunta ?", href: ME.linkedin },
-{ label: "GitHub",    text: "AshishKummarkunta ?",  href: ME.github },
-{ label: "CV",        text: "Download PDF ?",       href: ME.resume, download: "AshishKummarkuntaCV.pdf" }
+{ label: "LinkedIn",  text: "Ashish Kummarkunta \u2197", href: ME.linkedin },
+{ label: "GitHub",    text: "AshishKummarkunta \u2197",  href: ME.github },
+{ label: "CV",        text: "Download PDF \u2193",       href: ME.resume, download: "AshishKummarkuntaCV.pdf" }
 ];
 const contactBox = document.getElementById("contactLinks");
 CONTACT_ITEMS.forEach(item => {
@@ -550,10 +586,9 @@ const GALLERY = [
     cat: "motion",
     type: "video",
     src: "Visual Archive/Uni Edu logo Animation.mp4",
-    span: "span-6",
-    fit: "cover"
+    span: "span-12",
+    fit: "contain"
   },
-  
 ];
 
 const gg = document.getElementById("gallery-grid");
@@ -571,7 +606,7 @@ GALLERY.forEach(g => {
     const vid = t.querySelector("video");
     t.addEventListener("mouseenter", () => vid.play().catch(() => {}));
     t.addEventListener("mouseleave", () => { vid.pause(); vid.currentTime = 0; });
-    vid.onerror = () => { t.innerHTML = `<div class="ph">Video missing<code>${g.src}</code></div>`; };
+    vid.onerror = () => { t.onclick = null; t.innerHTML = `<div class="ph">Video missing<code>${g.src}</code></div>`; };
     t.onclick = () => openModal(`
       <video src="${g.src}" controls autoplay playsinline></video>
       <span class="badge">${g.tag}</span>
@@ -581,7 +616,7 @@ GALLERY.forEach(g => {
       <img src="${g.src}" alt="${g.title}" loading="lazy">
       <div class="cap"><span>${g.title}</span><small>${g.tag}</small></div>`;
     const img = t.querySelector("img");
-    img.onerror = () => { t.innerHTML = `<div class="ph">Place file in folder<code>${g.src}</code></div>`; };
+    img.onerror = () => { t.onclick = null; t.innerHTML = `<div class="ph">Place file in folder<code>${g.src}</code></div>`; };
     t.onclick = () => openModal(`
       <img src="${g.src}" alt="${g.title}">
       <span class="badge">${g.tag}</span>
@@ -636,6 +671,31 @@ out.innerHTML = "<strong>F.R.I.D.A.Y.:</strong> Systems online. Pick a query bel
    ============================================================================ */
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), {threshold:.1});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+/* G. CONTACT FORM: messages are emailed to ME.email through formsubmit.co */
+const form = document.getElementById("contactForm"), note = document.getElementById("formStatus");
+form.onsubmit = async e => {
+  e.preventDefault();
+  const btn = form.querySelector("button"), data = Object.fromEntries(new FormData(form));
+  data._subject = "Portfolio: " + data.purpose;
+  btn.disabled = true; note.textContent = "Sending...";
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/" + ME.email, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    });
+    const out = await res.json();
+    if (!res.ok || String(out.success) !== "true") throw new Error(out.message);
+    form.reset(); note.textContent = "Thanks! Your message has been sent.";
+  } catch (err) {
+    note.textContent = "Could not send. Please email " + ME.email + " instead.";
+  }
+  btn.disabled = false;
+};
+
+/* Show all sections even if the scroll animation never fires */
+setTimeout(() => document.querySelectorAll(".reveal").forEach(el => el.classList.add("in")), 2000);
 </script>
 </body>
 </html>
